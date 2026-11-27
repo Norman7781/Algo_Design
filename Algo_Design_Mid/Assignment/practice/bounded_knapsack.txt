@@ -1,0 +1,23 @@
+BOUNDED KNAPSACK
+================
+Rule: each item i can be used at most count[i] times.
+
+INPUT FORMAT:
+LINE 1: items C
+LINE 2: weights (space separated)
+LINE 3: values (space separated)
+LINE 4: counts (max copies of each item, space separated)
+
+--- TEST CASE ---
+INPUT:
+3 10
+3 4 5
+4 5 6
+2 1 3
+
+OUTPUT:
+13
+
+Explanation: item0 (w3,v4) has 2 copies, item1 (w4,v5) has 1 copy, item2 (w5,v6) has 3 copies.
+Best: two copies of item0 (weight6, value8) + one copy of item1 (weight4, value5)
+= weight 10, value 13.

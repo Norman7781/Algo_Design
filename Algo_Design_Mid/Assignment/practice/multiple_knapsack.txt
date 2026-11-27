@@ -1,0 +1,22 @@
+MULTIPLE KNAPSACK (2 bags)
+==========================
+Rule: multiple bags with separate capacities. Each item still used at most
+once overall, but can go into either bag. Maximize combined value.
+
+INPUT FORMAT:
+LINE 1: items C1 C2
+LINE 2: weights (space separated)
+LINE 3: values (space separated)
+
+--- TEST CASE ---
+INPUT:
+4 10 10
+2 3 4 5
+3 4 5 6
+
+OUTPUT:
+18
+
+Explanation: with two bags of capacity 10 each, all 4 items can be placed
+across the two bags (total weight 2+3+4+5=14, fits within combined capacity 20),
+so the farmer/packer earns the full value of all items: 3+4+5+6 = 18.

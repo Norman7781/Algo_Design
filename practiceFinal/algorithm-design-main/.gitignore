@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.pyc
+env/
+venv/
+.idea/
+.vscode/
+week3/cutrodtestcases/
+week3/mincointestcases/
+week2/balanceSplit/
+week4/knapsacktests/
+week5/easy_cases/
+week5/test_cases/
+week14/flappy_bird_testcases/
+week14/largest_cloud_testcases/

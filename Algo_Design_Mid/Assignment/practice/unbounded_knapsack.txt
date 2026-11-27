@@ -1,0 +1,23 @@
+UNBOUNDED KNAPSACK (Rice Sack Problem)
+=======================================
+Rule: each item (sack size) can be used unlimited times.
+
+INPUT FORMAT:
+LINE 1: W          (total weight of rice)
+LINE 2: k          (number of sack sizes)
+NEXT k LINES: size price
+
+--- TEST CASE ---
+INPUT:
+20
+5
+1 1
+4 9
+9 17
+12 26
+17 35
+
+OUTPUT:
+45
+
+Explanation: best combo is five 4kg sacks (5 x 4 = 20kg, 5 x 9 = 45).

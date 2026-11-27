@@ -1,0 +1,23 @@
+FRACTIONAL KNAPSACK
+===================
+Rule: items can be split (take any fraction of an item). Solved greedily,
+not with DP, by taking items with the highest value/weight ratio first.
+
+INPUT FORMAT:
+LINE 1: items C
+LINE 2: weights (space separated)
+LINE 3: values (space separated)
+
+--- TEST CASE ---
+INPUT:
+3 50
+10 20 30
+60 100 120
+
+OUTPUT:
+240.00
+
+Explanation: ratios are item0=6/kg, item1=5/kg, item2=4/kg.
+Take all of item0 (10kg -> 60) + all of item1 (20kg -> 100) = 30kg, value 160.
+Remaining capacity 20kg taken from item2 at ratio 4/kg = 80.
+Total = 160 + 80 = 240.00

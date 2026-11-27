@@ -1,0 +1,17 @@
+6 questions
+if u get 30 marks, u get full.
+
+1,2,3,4 10marks
+last 2 questions 15 mark each
+
+1st question (greedy technique) (busy,confused)
+2nd question (Dynaminc Programming) (easy) (only DP)
+3rd question (divide and conquer algo) (partially tough)
+4th question (BFS,classic)
+5th question (a twist of classic problem) (UCS)
+6th question (the hardest one) (can be used BFS but very twist application of BFS,tricky)
+
+5 and 6 the hardest 
+
+
+(assignment No3)

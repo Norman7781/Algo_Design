@@ -1,0 +1,141 @@
+# 1. Greedy Technique (Task Scheduling)
+def max_profit_schedule(tasks):
+    tasks.sort(key=lambda x: x[1])  # Sort by end time
+    n = len(tasks)
+    profit = 0
+    end = 0
+    for i in range(n):
+        if tasks[i][0] >= end:  # If start time is after previous end time
+            profit += tasks[i][2]
+            end = tasks[i][1]
+    return profit
+
+# 2. Dynamic Programming (Coin Change)
+def min_coins(coins, amount):
+    dp = [float('inf')] * (amount + 1)
+    dp[0] = 0
+    for coin in coins:
+        for i in range(coin, amount + 1):
+            dp[i] = min(dp[i], dp[i - coin] + 1)
+    return dp[amount] if dp[amount] != float('inf') else -1
+
+# 3. Divide and Conquer (Majority Element)
+def majority_element(nums):
+    def divide_conquer(lo, hi):
+        if lo == hi:
+            return nums[lo]
+        mid = (lo + hi) // 2
+        left = divide_conquer(lo, mid)
+        right = divide_conquer(mid + 1, hi)
+        if left == right:
+            return left
+        left_count = sum(1 for i in range(lo, hi + 1) if nums[i] == left)
+        right_count = sum(1 for i in range(lo, hi + 1) if nums[i] == right)
+        return left if left_count > right_count else right
+    
+    return divide_conquer(0, len(nums) - 1)
+
+# 4. BFS (Shortest Path in Grid)
+from collections import deque
+
+def shortest_path(grid):
+    if not grid or not grid[0]:
+        return -1
+    m, n = len(grid), len(grid[0])
+    queue = deque([(0, 0, 0)])  # (row, col, distance)
+    visited = set([(0, 0)])
+    directions = [(0, 1), (1, 0), (0, -1), (-1, 0)]
+    
+    while queue:
+        r, c, dist = queue.popleft()
+        if r == m - 1 and c == n - 1:
+            return dist
+        for dr, dc in directions:
+            nr, nc = r + dr, c + dc
+            if 0 <= nr < m and 0 <= nc < n and grid[nr][nc] == 0 and (nr, nc) not in visited:
+                queue.append((nr, nc, dist + 1))
+                visited.add((nr, nc))
+    return -1
+
+# 5. UCS (Weighted Path in Graph)
+import heapq
+
+def ucs_path(graph, start, goal, alpha):
+    queue = [(0, 0, 0, start, [])]  # (priority, distance, toll, node, path)
+    visited = set()
+
+    while queue:
+        priority, distance, toll, node, path = heapq.heappop(queue)
+        
+        if node not in visited:
+            visited.add(node)
+            path = path + [node]
+            
+            if node == goal:
+                return path, distance, toll
+
+            for neighbor, (d, t) in graph[node].items():
+                if neighbor not in visited:
+                    new_distance = distance + d
+                    new_toll = toll + t
+                    new_priority = alpha * new_distance + (1 - alpha) * new_toll
+                    heapq.heappush(queue, (new_priority, new_distance, new_toll, neighbor, path))
+    
+    return None, None, None  # No path found
+
+# 6. Complex BFS (Key-Door Maze)
+from collections import deque
+
+def collect_all_keys(grid):
+    m, n = len(grid), len(grid[0])
+    start = None
+    keys = set()
+    for i in range(m):
+        for j in range(n):
+            if grid[i][j] == '@':
+                start = (i, j)
+            elif grid[i][j].islower():
+                keys.add(grid[i][j])
+
+    directions = [(0, 1), (1, 0), (0, -1), (-1, 0)]
+    queue = deque([(start[0], start[1], 0, 0)])  # (row, col, steps, keys_bitmask)
+    visited = set([(start[0], start[1], 0)])
+
+    while queue:
+        r, c, steps, collected = queue.popleft()
+        
+        if bin(collected).count('1') == len(keys):
+            return steps
+
+        for dr, dc in directions:
+            nr, nc = r + dr, c + dc
+            if 0 <= nr < m and 0 <= nc < n and grid[nr][nc] != '#':
+                cell = grid[nr][nc]
+                new_collected = collected
+
+                if cell.islower():  # Key
+                    new_collected |= (1 << (ord(cell) - ord('a')))
+                elif cell.isupper():  # Door
+                    if not (collected & (1 << (ord(cell.lower()) - ord('a')))):
+                        continue
+
+                if (nr, nc, new_collected) not in visited:
+                    visited.add((nr, nc, new_collected))
+                    queue.append((nr, nc, steps + 1, new_collected))
+
+    return -1  # Impossible to collect all keys
+
+Certainly, I'll provide sample questions that match the descriptions you've given. These are hypothetical examples based on common algorithm problem types:
+
+Greedy Technique (busy, confused):
+"You are given a list of tasks, each with a start time, end time, and profit. You can only work on one task at a time. Design an algorithm to maximize your profit. The tasks may overlap."
+Dynamic Programming (easy, only DP):
+"Given a set of coin denominations and a target amount, find the minimum number of coins needed to make up that amount. You have an unlimited supply of each coin type."
+Divide and Conquer (partially tough):
+"Implement a function to find the majority element in an array. A majority element appears more than n/2 times in an array of size n. The algorithm should run in O(n log n) time."
+BFS (classic):
+"Given a 2D grid where '0' represents empty cells and '1' represents obstacles, find the shortest path from the top-left corner to the bottom-right corner. You can only move horizontally or vertically."
+Twist of classic problem (UCS):
+"You're given a weighted graph representing a network of cities. Each edge has two weights: a distance and a toll. Find the path from city A to city B that minimizes a combination of total distance and total tolls paid, where the importance of distance vs. tolls is determined by a given parameter α."
+Hardest one (tricky BFS application):
+"You are given a 2D grid representing a maze. Some cells contain keys, and some contain locked doors. Each key and door has a specific color. You can only pass through a door if you have previously collected a key of the same color. Find the minimum number of steps to collect all keys and reach the exit, or determine if it's impossible."

@@ -1,0 +1,20 @@
+0/1 KNAPSACK
+============
+Rule: each item can be used at most once.
+
+INPUT FORMAT:
+LINE 1: items C   (number of items, capacity)
+LINE 2: weights (space separated)
+LINE 3: values (space separated)
+
+--- TEST CASE ---
+INPUT:
+4 10
+2 3 4 5
+3 4 5 6
+
+OUTPUT:
+13
+
+Explanation: best subset within weight 10 is items (w=2,v=3) + (w=3,v=4) + (w=5,v=6)
+= weight 10, value 13.

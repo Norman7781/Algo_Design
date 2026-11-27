@@ -1,0 +1,350 @@
+Sure! Below is a summary of the previous problems where we used dynamic programming with a similar type of input format:
+
+1. Knapsack Problem (Unbounded Knapsack)
+For a problem where we have multiple sack sizes and corresponding prices, and we need to maximize the value (or money in this case), this is a typical "Unbounded Knapsack Problem."
+
+Example Input Format:
+
+20
+5
+1 1
+4 9
+9 17
+12 26
+17 35
+Solution Code:
+
+def max_money(W, k, sacks):
+    # dp[i] will store the maximum money that can be earned by selling i kilograms of rice
+    dp = [0] * (W + 1)
+    
+    # Loop through all the possible sack sizes and prices
+    for size, price in sacks:
+        for i in range(size, W + 1):  # Only start from 'size' to avoid out-of-bound errors
+            dp[i] = max(dp[i], dp[i - size] + price)
+    
+    # The answer is the maximum money for selling W kilograms of rice
+    return dp[W]
+
+# Input reading
+W = int(input())  # Total weight of rice
+k = int(input())  # Number of sack sizes
+sacks = []
+for _ in range(k):
+    size, price = map(int, input().split())
+    sacks.append((size, price))
+
+# Output the result
+print(max_money(W, k, sacks))
+2. Knapsack Problem (0/1 Knapsack)
+In this version, instead of the option to use each sack size multiple times, you are limited to using each sack at most once.
+
+Example Input Format:
+
+5 10
+3 4
+4 5
+7 10
+Solution Code:
+
+def knapsack(W, n, sacks):
+    # dp[i] will store the maximum value we can get with i weight capacity
+    dp = [0] * (W + 1)
+
+    # Iterate over all items
+    for i in range(n):
+        weight, value = sacks[i]
+        for j in range(W, weight - 1, -1):  # Traverse backwards to prevent reuse
+            dp[j] = max(dp[j], dp[j - weight] + value)
+
+    return dp[W]
+
+# Input reading
+W, n = map(int, input().split())  # Total weight and number of items
+sacks = []
+for _ in range(n):
+    weight, value = map(int, input().split())
+    sacks.append((weight, value))
+
+# Output the result
+print(knapsack(W, n, sacks))
+3. Coin Change Problem
+A similar problem is the coin change problem where you are given a set of coin denominations and must determine the minimum number of coins needed to make up a certain amount.
+
+Example Input Format:
+
+20
+5
+1 1
+4 9
+9 17
+12 26
+17 35
+Solution Code:
+
+def coin_change(W, k, coins):
+    # dp[i] will store the minimum number of coins needed to make i value
+    dp = [float('inf')] * (W + 1)
+    dp[0] = 0  # 0 coins needed to make value 0
+
+    # Loop through all the coin denominations
+    for coin, _ in coins:
+        for i in range(coin, W + 1):
+            dp[i] = min(dp[i], dp[i - coin] + 1)
+
+    # If dp[W] is still infinity, return -1 (indicating no solution)
+    return dp[W] if dp[W] != float('inf') else -1
+
+# Input reading
+W = int(input())  # Total value
+k = int(input())  # Number of coin denominations
+coins = []
+for _ in range(k):
+    coin, _ = map(int, input().split())
+    coins.append((coin, 0))  # Ignore price, just focus on coin values
+
+# Output the result
+print(coin_change(W, k, coins))
+4. Edit Distance Problem (Dynamic Programming)
+In this problem, you find the minimum number of operations (insertions, deletions, or substitutions) to convert one string into another.
+
+Example Input Format:
+
+Enter a word: "kitten"
+Enter another word: "sitting"
+Solution Code:
+
+def edit_distance(w1, w2):
+    m, n = len(w1), len(w2)
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+    
+    # Initialize base cases
+    for i in range(m + 1):
+        dp[i][0] = i
+    for j in range(n + 1):
+        dp[0][j] = j
+
+    # Fill in the dp table
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            if w1[i - 1] == w2[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1]
+            else:
+                dp[i][j] = min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]) + 1
+
+    return dp[m][n]
+
+# Input reading
+A = input("Enter a word: ")
+B = input("Enter another word: ")
+
+# Output the result
+print("Edit distance:", edit_distance(A, B))
+5. Longest Common Subsequence (LCS)
+A problem that calculates the longest common subsequence between two strings or sequences.
+
+Example Input Format:
+
+6
+3 5 3 8 3 6
+4 7 4 8 4 1
+Solution Code:
+
+def LCS(x, y, mm):
+    if mm[x][y] == -1:
+        if x == 0 or y == 0:
+            return 0
+        elif first[x-1] == second[y-1]:
+            mm[x][y] =  1 + LCS(x-1, y-1, mm)
+        else:
+            mm[x][y] =  max(LCS(x-1, y, mm), LCS(x, y-1, mm))
+    return mm[x][y]
+
+# Input reading
+N, M = map(int, input().split())
+first = list(map(int, input().split()))
+second = list(map(int, input().split()))
+
+mm = [[-1] * (M + 1) for _ in range(N + 1)]
+
+for i in range(N + 1):
+    for j in range(M + 1):
+        mm[i][j] = LCS(i, j, mm)
+
+# Output the result
+print(mm[N][M])
+Recap:
+These examples all make use of dynamic programming techniques where we solve subproblems (using memoization or tabulation) to solve a larger problem efficiently. These problems are variations of common dynamic programming problems, such as the knapsack problem, coin change, and edit distance.
+
+
+
+
+The problem you're referring to, such as **balanced split** and **max sum problems**, is often associated with **partitioning** or **dividing** a set of items (values, weights, etc.) into subsets such that some optimal condition is satisfied. This type of problem is a well-known problem in computer science, often solved using dynamic programming (DP), greedy algorithms, or backtracking.
+
+Here are some relevant problems that align with this theme:
+
+### 1. **Balanced Partition Problem (Subset Sum Problem)**
+This problem involves dividing an array into two subsets such that the difference between the sum of the elements in the two subsets is minimized. 
+
+**Problem Example**:
+Given an array, partition it into two subsets such that the absolute difference between their sums is minimized.
+
+**Solution Approach (Dynamic Programming)**:
+The problem is closely related to the **Subset Sum Problem** where we try to find subsets of a given sum. Using a dynamic programming approach, we check if we can partition the array into two subsets such that the sums of the subsets are as close as possible.
+
+**Solution Code**:
+```python
+def can_partition(nums):
+    total = sum(nums)
+    
+    # If the total sum is odd, we can't partition it into two equal subsets
+    if total % 2 != 0:
+        return False
+    
+    target = total // 2
+    dp = [False] * (target + 1)
+    dp[0] = True  # Base case: zero sum is always possible
+    
+    # Loop through all the numbers in the array
+    for num in nums:
+        for i in range(target, num - 1, -1):  # Traverse backwards to avoid reuse
+            dp[i] = dp[i] or dp[i - num]
+    
+    return dp[target]
+
+# Input reading
+nums = list(map(int, input().split()))
+
+# Output the result
+if can_partition(nums):
+    print("Yes")
+else:
+    print("No")
+```
+
+**Explanation**:
+- The `can_partition` function uses dynamic programming to check whether we can partition the array into two subsets with equal sum.
+- The DP array `dp[i]` stores whether it's possible to achieve sum `i` using the available numbers.
+- If we can achieve half of the total sum, the answer is "Yes"; otherwise, it's "No".
+
+---
+
+### 2. **Maximizing Sum with Balanced Split**
+In this problem, we want to split an array into two parts such that the difference in their sums is minimized. In addition, we might have a constraint where we want to maximize the sum of one of the partitions.
+
+This problem is a variation of the balanced partition problem but with an optimization to maximize the sum of the partition.
+
+**Example Problem**:
+You have a list of numbers, and you want to split it into two subsets such that:
+- The difference in their sums is minimized.
+- You also need to maximize the sum of the larger subset.
+
+**Solution Approach**:
+This can be solved using dynamic programming, similar to the subset sum problem, but with additional logic to maximize the sum while keeping the partition balanced.
+
+**Solution Code**:
+```python
+def max_partition_sum(nums):
+    total = sum(nums)
+    target = total // 2  # We try to get as close as possible to half
+    
+    dp = [False] * (target + 1)
+    dp[0] = True  # Base case: 0 sum is always possible
+    
+    for num in nums:
+        for i in range(target, num - 1, -1):  # Traverse backwards to avoid reuse
+            dp[i] = dp[i] or dp[i - num]
+    
+    for i in range(target, -1, -1):
+        if dp[i]:
+            return i  # The largest sum we can achieve for the first partition
+
+# Input reading
+nums = list(map(int, input().split()))
+
+# Output the result
+result = max_partition_sum(nums)
+print(f"Max sum of one partition: {result}")
+```
+
+**Explanation**:
+- The `max_partition_sum` function tries to partition the array in a way that maximizes the sum of one partition.
+- The goal is to get as close as possible to half the total sum, and we achieve that using dynamic programming.
+
+---
+
+### 3. **Maximum Subarray Sum (Kadane's Algorithm)**
+This problem involves finding the maximum sum of a contiguous subarray within a one-dimensional numerical array.
+
+**Problem Example**:
+Given an array of integers, find the contiguous subarray (at least one number) which has the largest sum.
+
+**Solution Approach (Kadane's Algorithm)**:
+Kadane's Algorithm is an efficient solution for this problem. It has a time complexity of O(n) and can be implemented as follows:
+
+**Solution Code**:
+```python
+def max_subarray_sum(nums):
+    max_so_far = max_ending_here = nums[0]
+    
+    for num in nums[1:]:
+        max_ending_here = max(num, max_ending_here + num)  # Max sum ending at the current position
+        max_so_far = max(max_so_far, max_ending_here)  # Global maximum
+    
+    return max_so_far
+
+# Input reading
+nums = list(map(int, input().split()))
+
+# Output the result
+print(f"Maximum subarray sum: {max_subarray_sum(nums)}")
+```
+
+**Explanation**:
+- Kadane's algorithm works by maintaining two variables:
+  - `max_ending_here`: the maximum sum of the subarray ending at the current position.
+  - `max_so_far`: the maximum sum found so far.
+- As we iterate through the array, we update these variables and ultimately return the maximum subarray sum.
+
+---
+
+### 4. **Partition Problem (Subset Sum to Maximize Partition Difference)**
+In this problem, the goal is to partition the set into two subsets such that the difference between their sums is as small as possible. This is a common dynamic programming problem where we try to find a partition that balances the sums.
+
+**Solution Code**:
+```python
+def partition_problem(nums):
+    total = sum(nums)
+    target = total // 2
+    
+    dp = [False] * (target + 1)
+    dp[0] = True  # Base case: 0 sum is always possible
+    
+    for num in nums:
+        for i in range(target, num - 1, -1):  # Traverse backwards to avoid reuse
+            dp[i] = dp[i] or dp[i - num]
+    
+    # Find the best sum for one of the partitions
+    for i in range(target, -1, -1):
+        if dp[i]:
+            return abs(total - 2 * i)
+
+# Input reading
+nums = list(map(int, input().split()))
+
+# Output the result
+print(f"Minimum difference: {partition_problem(nums)}")
+```
+
+**Explanation**:
+- We first calculate the `total` sum of the array and try to partition it such that one partition's sum is as close as possible to `total // 2`.
+- We use dynamic programming to check which subset sums are possible and find the closest possible sum to `total // 2`.
+- The answer is the difference between the total sum and twice the closest possible sum.
+
+---
+
+### Summary:
+- These problems generally deal with **partitioning** or **splitting** a set of items in some way to optimize a condition (such as maximizing or minimizing the sum, or minimizing the difference between partition sums).
+- **Dynamic programming** is typically used in these cases to solve subproblems efficiently by storing intermediate results, such as the sum of subarrays or possible subset sums.
+
+Let me know if you'd like further explanations or examples on these topics!

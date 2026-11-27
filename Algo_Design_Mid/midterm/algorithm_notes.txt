@@ -1,0 +1,146 @@
+# 1. Brute Force → Memoization → Dynamic Programming
+
+Core idea: Same recurrence or search, three implementation styles with progressively better reuse of work.
+
+### Brute Force
+- Implementation: Direct recursive function that explores every choice at each state; no caching.
+- Recursion: Straightforward top-down recursion; often exponential depth/branching.
+- Efficiency: Typically exponential time (e.g., O(2^n)), with linear-to-exponential stack depth.
+- Keywords: exhaustive search, repeated subproblems, exponential blowup.
+
+### Memoization (Top-Down DP)
+- Implementation: Use hash table or array memo[state]. Return cached value if present; otherwise compute, store, return.
+- Recursion: Top-down with caching; each distinct state computed once.
+- Efficiency: Time = number of distinct states × cost per state (often polynomial). Space = recursion stack + memo table.
+- Keywords: top-down, cache, overlapping subproblems, state → value mapping.
+
+### Dynamic Programming (Bottom-Up)
+- Implementation: Identify state space and dependency order; fill a table iteratively. No recursion required.
+- Recursion: Iterative; dependencies dictate fill order.
+- Efficiency: Same asymptotic time as memoization but often with smaller constant factors, better memory locality.
+- Keywords: bottom-up, table filling, iteration, state ordering.
+
+### Example: “3×L Tiling”
+- Problem: Count ways to tile a 3×L board with 2×1 dominoes.
+- Brute Force: Try all placements → exponential search.
+- Memoization: Represent partially filled column by bitmask. Recursively try placements column by column → complexity O(L * 2^3) = O(L).
+- DP: Fill table dp[col][mask] iteratively → same complexity, no recursion.
+
+Takeaway: Brute force → exponential; memoization → polynomial; bottom-up DP → same complexity, simpler control flow.
+
+# 2. Memoization vs Dynamic Programming vs Branch and Bound
+- Memoization / DP: Systematic exploration of all reachable states; compute each state once. Guarantees exact optimal/complete results if recurrence/state is correct.
+- Branch and Bound (B&B): Selective exploration. Uses upper/lower bounds to prune subtrees that cannot beat current solution. May not examine all states.
+
+Keywords: pruning, upper/lower bound, incumbent, greedy relaxation, search tree.
+
+# 3. Greedy Algorithms vs Dynamic Programming
+- Both rely on optimal substructure.
+
+Greedy
+- Strategy: Pick “locally best” choice; no backtracking.
+- Complexity: Often linear or linearithmic.
+- When it works: Problems with matroid or interval structure (Activity Selection, Huffman coding, MST).
+- Keywords: local optimality, single-pass, no backtracking.
+
+Dynamic Programming
+- Strategy: Consider all choices for subproblems; combine using recurrence; choose best.
+- Complexity: Depends on state space; often polynomial.
+- When needed: Greedy fails (e.g., 0/1 Knapsack).
+- Keywords: recurrence, overlapping subproblems, memoization.
+
+Example: Activity Selection → greedy works; 0/1 Knapsack → DP required.
+
+# 4. Proof of Correctness for Greedy Algorithms (Exchange Argument)
+- Let G = greedy solution, O = optimal solution.
+- Show O → G via swaps without worsening objective.
+- Example: Activity Selection: swap first activity in O with earliest finishing activity in G; repeat inductively.
+
+Keywords: exchange argument, matroid, inductive proof, optimality-preserving swap.
+
+# 5. Divide and Conquer vs Dynamic Programming
+- D&C: Subproblems independent, no reuse. Recursion tree often analyzed via Master Theorem (Merge Sort, Fast Exponentiation).
+- DP: Subproblems overlap; reuse via memoization or bottom-up table. Examples: Fibonacci, Knapsack, Edit Distance.
+
+Keywords: independent subproblems, overlapping subproblems, recurrence, state.
+
+# 6. Greedy vs Backtracking vs Branch and Bound
+Backtracking: DFS-style exhaustive search; complete (finds all/first solutions); e.g., N-Queens, SAT.
+Branch & Bound: DFS/BFS with pruning using bounds; complete if bounds safe; faster than blind backtracking; e.g., 0/1 Knapsack.
+Greedy: Immediate choice, no backtracking; not guaranteed optimal; e.g., Activity Selection works, 0/1 Knapsack fails.
+
+# 7. Uniform Cost Search (UCS) vs Dijkstra
+- Similarity: Expand nodes by smallest path cost using priority queue; optimal for non-negative edges.
+- Difference: UCS = general AI search; Dijkstra = specialized graph search.
+- Keywords: priority queue, settled/expanded nodes, shortest path.
+
+# 8. BFS vs DFS vs A*
+BFS: Expand by layers; high memory; optimal for unweighted graphs; use: maze shortest path.
+DFS: Go deep first; low memory; not optimal; use: topological sort, backtracking.
+A*: Best-first f(n)=g(n)+h(n); high memory; optimal if h admissible; use: 8-puzzle, route planning.
+
+# 9. Time Complexity Derivation of Divide and Conquer
+- Max Subarray: T(n) = 2T(n/2) + O(n) → T(n) = Θ(n log n) by Master Theorem.
+- Kadane’s: Single pass O(n), space O(1).
+
+# 10. Steps for Designing a Branch and Bound Algorithm
+1. State representation
+2. Search order (DFS/BFS)
+3. Bounding function (e.g., fractional knapsack)
+4. Pruning rule
+5. Child ordering
+6. Incumbent update
+7. Termination
+
+Example: 0/1 Knapsack using fractional knapsack bound.
+Keywords: incumbent, relaxation, upper bound, node ordering.
+
+# 11. Characteristics of a Good Heuristic (A* / IDA*)
+- Admissible: never overestimates → guarantees optimality
+- Consistent: h(n) ≤ c(n,n') + h(n'); f-values nondecreasing
+- Informative: close to true cost → fewer nodes
+- Cheap to compute
+- Domain-specific: derived from relaxed problem
+
+# 12. How to Identify DP Problems
+- Overlapping subproblems
+- Optimal substructure
+- State & recurrence definable
+- Polynomial number of distinct states
+
+Examples: 3×L tiling, 0/1 Knapsack, LCS, Max Subarray, Edit Distance, Coin Change
+
+# 13. Designing a Greedy Solution
+1. Formalize candidate local choice
+2. Test small cases
+3. Construct proof (exchange argument / matroid)
+4. Implement & analyze complexity
+5. Test corner cases
+
+Example: Activity Selection → pick earliest finishing activity
+
+# 14. When Divide & Conquer Outperforms DP
+- Subproblems independent → caching overhead
+- Recursion solves sublinear/logarithmic layers
+- Rule: disjoint input parts → D&C
+
+# 15. Trade-offs Between BFS, UCS, and A*
+- BFS: unweighted edges; frontier width can be high
+- UCS: weighted edges; may explore many low-cost nodes
+- A*: adds heuristic h; optimal if admissible; faster if informative
+
+# 16. Characteristics of a Good DP Table
+- Dimensions = number of state parameters
+- Each cell = unique subproblem value
+- Fill order respects dependencies
+- Base cases explicit
+- Consider memory/time trade-offs
+
+Example: 0/1 Knapsack dp[i][w] = max(dp[i-1][w], value[i] + dp[i-1][w-weight[i]])
+
+# 17. Time vs Space Optimization in DP
+- Rolling arrays / compress dimensions
+- Knapsack: full table O(nW) space → compressed array O(W)
+- Trade-offs: rolling array reduces memory but may complicate reconstruction
+
+Quick Reference Keywords: brute force, memoization, DP, greedy, branch & bound, backtracking, UCS/Dijkstra, A*, D&C, DP table, space optimization
